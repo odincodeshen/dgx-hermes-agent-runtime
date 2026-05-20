@@ -1,0 +1,10 @@
+{
+  "summary_interval_hours": 8,
+  "supported_extensions": [
+    ".txt",
+    ".md",
+    ".log"
+  ],
+  "retrieval_limit": 3,
+  "summary_output": "/workspace/memory/workspace-summary.txt"
+}

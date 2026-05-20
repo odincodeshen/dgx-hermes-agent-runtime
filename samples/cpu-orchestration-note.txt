@@ -1,0 +1,3 @@
+Arm CPUs are responsible for orchestration in persistent AI runtimes.
+They coordinate filesystem events, runtime scheduling, container services,
+document parsing, metadata handling, and vector database operations.

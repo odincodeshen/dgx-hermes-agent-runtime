@@ -1,0 +1,82 @@
+services:
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+
+    ports:
+      - "11434:11434"
+
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+
+    volumes:
+      - ../models:/root/.ollama
+      - ../workspace:/workspace
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+
+    volumes:
+      - ../qdrant:/qdrant/storage
+
+    restart: unless-stopped
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+
+    ports:
+      - "3000:8080"
+
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+
+    volumes:
+      - open-webui:/app/backend/data
+
+    depends_on:
+      - ollama
+
+    restart: unless-stopped
+
+  hermes:
+    build:
+      context: ../hermes
+
+    container_name: hermes
+
+    volumes:
+      - ../workspace:/workspace
+
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - QDRANT_HOST=qdrant
+
+    depends_on:
+      - ollama
+      - qdrant
+
+    restart: unless-stopped
+
+volumes:
+  open-webui:

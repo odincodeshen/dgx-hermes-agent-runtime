@@ -1,0 +1,3 @@
+Semantic memory stores embeddings and metadata in a vector database.
+This allows persistent AI systems to retrieve relevant prior context
+based on meaning instead of exact keyword matching.

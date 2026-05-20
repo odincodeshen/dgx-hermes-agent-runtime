@@ -1,0 +1,2 @@
+NVIDIA GPUs accelerate local model inference, token generation,
+summarization, embedding generation, and contextual reasoning workloads.
